@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Surpresa Misteriosa</title>
+<style>
+    body {
+        background-color: #000;
+        color: #fff;
+        font-family: "Arial", sans-serif;
+        text-align: center;
+        padding: 0;
+        margin: 0;
+        overflow-x: hidden;
+    }
+    .step {
+        display: none;
+        font-size: 2rem;
+        padding: 40px 20px;
+        animation: fade 1.5s ease;
+    }
+    @keyframes fade {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    .btn {
+        padding: 15px 30px;
+        background: #e60073;
+        color: white;
+        font-size: 1.5rem;
+        border: none;
+        border-radius: 12px;
+        margin-top: 30px;
+        cursor: pointer;
+        animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    .final {
+        font-size: 3rem;
+        padding: 40px 20px;
+        display: none;
+        animation: fade 2s ease;
+    }
+    .sub {
+        font-size: 1.7rem;
+        margin-top: 20px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <!-- ATENÇÃO: coloque aqui no mesmo diretório do site um arquivo chamado ferrugem.mp3 -->
+    <source src="ferrugem.mp3" type="audio/mpeg">
+</audio>
+
+<div id="step1" class="step" style="display:block;">
+    Você está pronto(a)? 😏<br><br>
+    <button class="btn" onclick="nextStep()">Clique aqui</button>
+</div>
+
+<div id="step2" class="step">
+    Já chegou até aqui...<br><br>
+    <button class="btn" onclick="nextStep()">Continue</button>
+</div>
+
+<div id="step3" class="step">
+    Agora ficou quente... 🔥<br><br>
+    <button class="btn" onclick="nextStep()">Não desista...</button>
+</div>
+
+<div id="step4" class="step">
+    Tá ficando perto... bem perto 😳<br><br>
+    <button class="btn" onclick="nextStep()">Avançar</button>
+</div>
+
+<div id="step5" class="step">
+    Eu sabia que você não ia desistir 😏<br><br>
+    <button class="btn" onclick="nextStep()">Último passo</button>
+</div>
+
+<div id="final" class="final">
+    ❤️ EU TE AMO, MINHA CHAPEUZINHO ❤️
+    <div class="sub">
+        obs: esse eu te amo não tem prazo de validade,<br>porque é pro resto da vida.
+    </div>
+</div>
+
+<script>
+let current = 1;
+
+function vibrate() {
+    if (navigator.vibrate) {
+        navigator.vibrate([80, 40, 80]);
+    }
+}
+
+function playMusic() {
+    let audio = document.getElementById("music");
+    audio.volume = 0.6;
+    audio.play().catch(()=>{});
+}
+
+function nextStep() {
+    vibrate();
+    playMusic();
+
+    document.getElementById("step" + current).style.display = "none";
+    current++;
+
+    if (current <= 5) {
+        document.getElementById("step" + current).style.display = "block";
+    } else {
+        document.getElementById("final").style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>
